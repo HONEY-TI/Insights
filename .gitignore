@@ -427,3 +427,5 @@ TODO*
 !**/.gitkeep
 **/*.lock
 **/.xauth-devc
+**/core.*
+core.*
