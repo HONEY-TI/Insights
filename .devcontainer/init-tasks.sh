@@ -8,7 +8,8 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-SYNC_SUBMODULES="${ROOT_DIR}/.vscode/sync.submodules"
+# Comandos são declarados como array (um item por argumento)
+INITIALIZATION=(git -C "$ROOT_DIR" submodule update --init .ai)
 BOOTSTRAP="${ROOT_DIR}/.ai/tools/bootstrap.sh"
 
 # Tempo máximo (segundos) aguardando outra inicialização terminar
@@ -35,18 +36,16 @@ log() {
 # ------------------------------------------------------------
 # Error handling
 # ------------------------------------------------------------
+
 on_error() {
     local exit_code=$?
     local line=$1
 
-    trap - ERR
-
     log "ERRO: execução interrompida na linha ${line} (exit=${exit_code})"
-
     exit "$exit_code"
 }
-trap 'on_error $LINENO' ERR
 
+trap 'on_error $LINENO' ERR
 
 # ------------------------------------------------------------
 # Escolhe um diretório onde lock e log possam ser gravados
@@ -102,20 +101,7 @@ fi
 # Não remover o arquivo de lock (evita condição de corrida).
 
 # ------------------------------------------------------------
-# Cleanup: remove o arquivo de lock ao terminar (sucesso ou erro)
-# ------------------------------------------------------------
-
-cleanup() {
-    trap - EXIT
-
-    if [[ -n "${LOCK_FILE:-}" && -f "$LOCK_FILE" ]]; then
-        rm -f -- "$LOCK_FILE" || true
-    fi
-}
-trap cleanup EXIT INT TERM
-
-# ------------------------------------------------------------
-# Validate scripts
+# Validate step (script ou comando)
 # ------------------------------------------------------------
 
 validate_step() {
@@ -204,16 +190,11 @@ log "ROOT:  $ROOT_DIR"
 log "STATE: $STATE_DIR"
 log ""
 
-# 1. Sync Submodeles 
-run_step \
-    "Sync Submodeles" \
-    "$SYNC_SUBMODULES"
+# 1. Submódulo .ai (comando)
+run_step "Submódulo .ai" initialize_submodule
 
-
-# 2. Repository Bootstrap
-run_step \
-    "Repository Bootstrap" \
-    "$BOOTSTRAP"
+# 2. Bootstrap (script que vem de dentro do submódulo)
+run_step "Repository Bootstrap" "$BOOTSTRAP"
 
 log ""
 log "============================================================"
