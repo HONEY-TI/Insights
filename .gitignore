@@ -12,6 +12,7 @@
 .secrets/
 secrets/
 vault/
+**/core.*
 .vault/
 *.pem
 *.key

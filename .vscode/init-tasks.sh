@@ -8,7 +8,8 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-SYNC_SUBMODULES="${ROOT_DIR}/.vscode/sync.submodules"
+# Comandos são declarados como array (um item por argumento)
+INITIALIZATION=(git -C "$ROOT_DIR" submodule update --init .ai)
 BOOTSTRAP="${ROOT_DIR}/.ai/tools/bootstrap.sh"
 
 # Tempo máximo (segundos) aguardando outra inicialização terminar
@@ -35,18 +36,16 @@ log() {
 # ------------------------------------------------------------
 # Error handling
 # ------------------------------------------------------------
+
 on_error() {
     local exit_code=$?
     local line=$1
 
-    trap - ERR
-
     log "ERRO: execução interrompida na linha ${line} (exit=${exit_code})"
-
     exit "$exit_code"
 }
-trap 'on_error $LINENO' ERR
 
+trap 'on_error $LINENO' ERR
 
 # ------------------------------------------------------------
 # Escolhe um diretório onde lock e log possam ser gravados
@@ -102,53 +101,52 @@ fi
 # Não remover o arquivo de lock (evita condição de corrida).
 
 # ------------------------------------------------------------
-# Cleanup: remove o arquivo de lock ao terminar (sucesso ou erro)
+# Validate step (script ou comando)
 # ------------------------------------------------------------
 
-cleanup() {
-    trap - EXIT
+validate_step() {
+    local target="$1"
 
-    if [[ -n "${LOCK_FILE:-}" && -f "$LOCK_FILE" ]]; then
-        rm -f -- "$LOCK_FILE" || true
+    # Sem "/" é um comando (git, make, npm...): precisa estar disponível
+    if [[ "$target" != */* ]]; then
+        if ! command -v "$target" >/dev/null 2>&1; then
+            log "ERRO: comando não encontrado: $target"
+            exit 1
+        fi
+        return 0
     fi
-}
-trap cleanup EXIT INT TERM
 
-# ------------------------------------------------------------
-# Validate scripts
-# ------------------------------------------------------------
-
-validate_script() {
-    local script="$1"
-
-    if [[ ! -f "$script" ]]; then
-        log "ERRO: script não encontrado: $script"
+    # Com "/" é um script: precisa existir e ser executável
+    if [[ ! -f "$target" ]]; then
+        log "ERRO: script não encontrado: $target"
         exit 1
     fi
 
-    if [[ ! -x "$script" ]]; then
-        log "ERRO: script não executável: $script"
-        log "Execute: chmod +x \"$script\""
+    if [[ ! -x "$target" ]]; then
+        log "ERRO: script não executável: $target"
+        log "Execute: chmod +x \"$target\""
         exit 1
     fi
 }
 
 # ------------------------------------------------------------
 # Execute one step
+# Uso: run_step "Nome" comando_ou_script [argumentos...]
 # ------------------------------------------------------------
 
 run_step() {
     local name="$1"
-    local script="$2"
+    shift
 
     log "============================================================"
     log "INICIANDO: $name"
-    log "SCRIPT:    $script"
+    log "EXECUTA:   $*"
     log "============================================================"
 
-    validate_script "$script"
+    validate_step "$1"
 
-    "$script"
+    # 9>&- impede que processos filhos herdem (e segurem) o lock
+    "$@" 9>&-
 
     log "------------------------------------------------------------"
     log "CONCLUÍDO: $name"
@@ -156,53 +154,28 @@ run_step() {
 }
 
 # ------------------------------------------------------------
-# Shell interativo
+# Inicializa o submódulo. Se falhar, libera o diretório no Git
+# (erro "dubious ownership") e executa mais uma vez
 # ------------------------------------------------------------
 
-detect_user_shell() {
-    local candidate configured_shell
+add_safe_directory() {
+    local dir="$1"
 
-    configured_shell="$(getent passwd "$(id -un)" | cut -d: -f7 || true)"
-
-    for candidate in \
-        "$configured_shell" \
-        "${SHELL:-}" \
-        "$(command -v bash 2>/dev/null || true)" \
-        "$(command -v sh 2>/dev/null || true)"; do
-
-        [[ -n "$candidate" && -x "$candidate" ]] || continue
-
-        case "${candidate##*/}" in
-            bash|zsh|sh|dash|ash|fish)
-                printf '%s\n' "$candidate"
-                return 0
-                ;;
-        esac
-    done
-
-    return 1
+    # Não duplica a entrada no ~/.gitconfig
+    if ! git config --global --get-all safe.directory | grep -Fxq -- "$dir"; then
+        git config --global --add safe.directory "$dir"
+    fi
 }
 
-open_shell() {
-    local user_shell
+initialize_submodule() {
+    if ! "${INITIALIZATION[@]}"; then
+        log "FALHOU: liberando safe.directory e executando novamente"
 
-    user_shell="$(detect_user_shell)" || {
-        log "ERRO: nenhum shell compatível encontrado"
-        exit 127
-    }
+        add_safe_directory "$ROOT_DIR"
+        add_safe_directory "${ROOT_DIR}/.ai"
 
-    log "ABRINDO: ${user_shell}"
-
-    # Libera o lock para não ficar preso enquanto o terminal estiver aberto
-    flock -u 9 || true
-    exec 9>&-
-
-    # Remove o trap de erro e substitui o processo pelo shell
-    trap - ERR
-    clear
-    cd "$ROOT_DIR/.."
-    cd "workspace/"
-    exec "$user_shell" -i
+        "${INITIALIZATION[@]}"
+    fi
 }
 
 # ------------------------------------------------------------
@@ -217,22 +190,13 @@ log "ROOT:  $ROOT_DIR"
 log "STATE: $STATE_DIR"
 log ""
 
-# 1. Sync Submodeles 
-run_step \
-    "Sync Submodeles" \
-    "$SYNC_SUBMODULES"
+# 1. Submódulo .ai (comando)
+run_step "Submódulo .ai" initialize_submodule
 
-
-# 2. Repository Bootstrap
-run_step \
-    "Repository Bootstrap" \
-    "$BOOTSTRAP"
+# 2. Bootstrap (script que vem de dentro do submódulo)
+run_step "Repository Bootstrap" "$BOOTSTRAP"
 
 log ""
 log "============================================================"
 log " INICIALIZAÇÃO CONCLUÍDA COM SUCESSO"
 log "============================================================"
-exit
-
-## 2. Shell interativo
-#open_shell
