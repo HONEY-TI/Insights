@@ -1,16 +1,18 @@
  #ssh -T github-alexfaria #ssh -T gitlab-alexfaria
 services:
-  insights:
+  insights-devcontainer:
     container_name: insights-devcontainer
-    image: insights-devcontainer:latest
-    tty: true
-    stdin_open: true    
+    image: node-devcontainer:cli
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
       args:
         USERNAME: node
         WORKSPACE: /workspace
+        ENABLE_SWITCH_USER: true
+    tty: true
+    stdin_open: true
+    command: sleep infinity
     environment:
       NODE_OPTIONS: "--max-old-space-size=4096"
       GITHUB_TOKEN: ${GITHUB_TOKEN:?GITHUB_TOKEN não definido no .env}
@@ -19,24 +21,20 @@ services:
       - .env
     volumes:
       - ../:/workspace:cached
-      - vscode-extensions-shared:/home/node/.vscode-server/extensions
-    ports:
-      - 3000:3000
-      - 4200:4200
+      - vscode-extensions-shared:/home/node/.vscode-server/extensions:cached
     cap_add:
       - NET_ADMIN
       - NET_RAW
       - SYS_ADMIN
     security_opt:
       - apparmor=unconfined
-      - seccomp:unconfined
-    command: sleep infinity
+      - seccomp=unconfined
     networks:
-      - insights-network
+      - dev-network
     deploy:
       resources:
         limits:
-          memory: 6G
+          memory: 4G
           cpus: "2"
         reservations:
           memory: 1G
@@ -51,5 +49,5 @@ volumes:
     external: true
 
 networks:
-  insights-network:
+  dev-network:
     external: true
