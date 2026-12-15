@@ -60,7 +60,7 @@ RUN echo "${USERNAME} ALL=(root) NOPASSWD: /usr/local/bin/tools/tool-install.sh,
     RUN sudo useradd -D -s /bin/bash
 
 # =============================================================================
-# 🔄 AUTO SWITCH — ROOT ➜ ubuntu
+# 🔄 AUTO SWITCH — ROOT ➜ node
 # =============================================================================
 #  📌 false = DESATIVADO | true = ATIVADO
 #=============================================================================
@@ -68,18 +68,18 @@ ARG ENABLE_SWITCH_USER=true
 ENV ENABLE_SWITCH_USER=${ENABLE_SWITCH_USER}
 
 RUN if [ "${ENABLE_SWITCH_USER}" = "true" ]; then \
-        echo "🔄 Configurando auto switch: root ➜ ubuntu"; \
+        echo "🔄 Configurando auto switch: root ➜ node"; \
         printf '%s\n' \
             'if [ "${AUTO_SWITCHED}" != "1" ]; then' \
             '    export AUTO_SWITCHED=1' \
-            '    exec su --whitelist-environment=VSCODE_IPC_HOOK_CLI,REMOTE_CONTAINERS_IPC,BROWSER,GIT_ASKPASS,VSCODE_GIT_ASKPASS_NODE,VSCODE_GIT_ASKPASS_MAIN,VSCODE_GIT_IPC_HANDLE -l ubuntu' \
+            '    exec su --whitelist-environment=VSCODE_IPC_HOOK_CLI,REMOTE_CONTAINERS_IPC,BROWSER,GIT_ASKPASS,VSCODE_GIT_ASKPASS_NODE,VSCODE_GIT_ASKPASS_MAIN,VSCODE_GIT_IPC_HANDLE -l node' \
             'fi' \
             > /root/.switch_user; \
         echo "source /root/.switch_user" >> /root/.bashrc; \
         echo "source /root/.switch_user" >> /root/.bash_profile; \
         echo ". /root/.switch_user" >> /root/.profile; \
     else \
-        echo "⏭️  Auto switch root ➜ ubuntu: DESATIVADO"; \
+        echo "⏭️  Auto switch root ➜ node: DESATIVADO"; \
     fi
 
 WORKDIR ${WORKSPACE}

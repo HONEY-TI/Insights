@@ -6,16 +6,17 @@
   "service": "insights-devcontainer",
   "workspaceFolder": "/workspace",
   "remoteUser": "node",
-  "updateRemoteUserUID": false,
+  "updateRemoteUserUID": true,
   "overrideCommand": false,
-  "postCreateCommand": "tool-install.sh",
+  "postCreateCommand": "bash tool-install.sh",
   "waitFor": "postCreateCommand",
-  "postStartCommand": "start.sh",
+  "postStartCommand": "bash start.sh",
   "shutdownAction": "stopCompose",
   "containerEnv": {
     "DISPLAY": "${localEnv:DISPLAY::0}",
     "XAUTHORITY": "/tmp/.xauth-devc",
-    "VSCODE_IPC_HOOK_CLI": "${localEnv:VSCODE_IPC_HOOK_CLI}"
+    "VSCODE_IPC_HOOK_CLI": "${localEnv:VSCODE_IPC_HOOK_CLI}",
+    "NG_CLI_ANALYTICS": "false"
   },
   "mounts": [
     "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",

@@ -20,6 +20,7 @@ antigravity_install() {
         rm -f /tmp/agy-install.sh
     fi
     
+    
     log "✅ Antigravity instalado: $(agy --version)"
 }
 

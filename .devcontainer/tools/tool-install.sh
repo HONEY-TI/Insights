@@ -2,6 +2,9 @@
 
 set -Eeuo pipefail
 
+export NG_CLI_ANALYTICS=false
+export CI=true   # opcional: evita qualquer prompt interativo
+
 TOOLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 log() {

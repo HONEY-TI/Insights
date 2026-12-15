@@ -9,7 +9,7 @@ services:
       args:
         USERNAME: node
         WORKSPACE: /workspace
-        ENABLE_SWITCH_USER: true
+        ENABLE_SWITCH_USER: "true"
     tty: true
     stdin_open: true
     command: sleep infinity
