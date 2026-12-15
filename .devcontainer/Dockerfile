@@ -10,21 +10,21 @@ ENV WORKSPACE=${WORKSPACE}
 # ==========================================
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends \
-  xterm \
-  gh \
-  openssh-client \
-  jq \
-  xauth \
-  xclip \
-  xsel \
-  bubblewrap \
-  wget \
-  procps \
-  && apt-get clean \
-  && rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends \
+    xterm \
+    gh \
+    openssh-client \
+    jq \
+    xauth \
+    xclip \
+    xsel \
+    bubblewrap \
+    wget \
+    procps \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
-
+RUN git lfs install --system
 # =============================================================================
 # SSH
 # =============================================================================
