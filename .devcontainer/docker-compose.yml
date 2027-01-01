@@ -11,7 +11,7 @@ services:
         WORKSPACE: /workspace
         ENABLE_SWITCH_USER: "true"
     group_add:
-      - users        
+      - users
     init: true
     tty: true
     stdin_open: true
@@ -39,10 +39,10 @@ volumes:
     external: true
   vscode-volume:
     external: true
-  shell_history-shared:    
+  shell_history-shared:
     name: shell_history-shared
     external: true
-    
+
 networks:
   dev-network:
     external: true
