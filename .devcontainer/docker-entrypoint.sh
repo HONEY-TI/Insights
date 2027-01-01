@@ -46,9 +46,9 @@ fi
 # ==========================================
 # GIT CONFIG
 # ==========================================
-git config --system user.name "Alex Ribeiro de Faria"
-git config --system user.email "135660435+alexribeirofaria@users.noreply.github.com"
-git config --system --add safe.directory "$PROJECT_WORKSPACE"
+git config --global user.name "Alex Ribeiro de Faria"
+git config --global user.email "135660435+alexribeirofaria@users.noreply.github.com"
+git config --global --add safe.directory "$PROJECT_WORKSPACE"
 
 # ==========================================
 # NPM CONFIG
