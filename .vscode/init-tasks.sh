@@ -9,7 +9,8 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Comandos são declarados como array (um item por argumento)
-INITIALIZATION=(git -C "$ROOT_DIR" submodule update --init .ai)
+# --recursive garante que submodules aninhados também sejam inicializados
+INITIALIZATION=(git -C "$ROOT_DIR" submodule update --init --recursive)
 BOOTSTRAP="${ROOT_DIR}/.ai/tools/bootstrap.sh"
 
 # Tempo máximo (segundos) aguardando outra inicialização terminar
@@ -167,15 +168,67 @@ add_safe_directory() {
     fi
 }
 
-initialize_submodule() {
-    if ! "${INITIALIZATION[@]}"; then
-        log "FALHOU: liberando safe.directory e executando novamente"
+# Em containers o workspace pode pertencer a outro usuário; o curinga
+# evita que a IDE (git status) falhe antes mesmo deste script rodar.
+allow_all_safe_directories() {
+    add_safe_directory '*'
+}
 
-        add_safe_directory "$ROOT_DIR"
-        add_safe_directory "${ROOT_DIR}/.ai"
+# Configura um repositório Git para rodar dentro do container:
+# - safe.directory (diretórios de outro dono)
+# - core.filemode=false (o filesystem pode não preservar o bit executável,
+#   o que deixaria submodules "sujos" apenas por mudança de modo)
+configure_repository() {
+    local repo="$1"
+
+    add_safe_directory "$repo"
+
+    # Só existe repositório Git para configurar após a inicialização
+    if git -C "$repo" rev-parse --git-dir >/dev/null 2>&1; then
+        git -C "$repo" config core.filemode false
+    fi
+}
+
+# Aplica configure_repository no repositório e em todos os
+# submodules já existentes (inclusive aninhados)
+configure_repositories() {
+    local repo="$1"
+    local path
+
+    configure_repository "$repo"
+
+    while IFS= read -r path; do
+        [[ -n "$path" ]] || continue
+        path="${repo}/${path}"
+
+        configure_repository "$path"
+
+        if [[ -d "$path" && -f "${path}/.gitmodules" ]]; then
+            configure_repositories "$path"
+        fi
+    done < <(
+        git -C "$repo" config -f .gitmodules \
+            --get-regexp '^submodule\..*\.path$' 2>/dev/null \
+            | awk '{print $2}'
+    )
+}
+
+initialize_submodules() {
+    # Configura antes de qualquer operação do Git: em containers os
+    # submodules costumam pertencer a outro usuário e perder o bit executável.
+    allow_all_safe_directories
+    configure_repositories "$ROOT_DIR"
+
+    if ! "${INITIALIZATION[@]}"; then
+        log "FALHOU: reconfigurando todos os submodules e executando novamente"
+
+        configure_repositories "$ROOT_DIR"
 
         "${INITIALIZATION[@]}"
     fi
+
+    # Submodules aninhados recém-inicializados também precisam de ajuste
+    configure_repositories "$ROOT_DIR"
 }
 
 # ------------------------------------------------------------
@@ -190,11 +243,12 @@ log "ROOT:  $ROOT_DIR"
 log "STATE: $STATE_DIR"
 log ""
 
-# 1. Submódulo .ai (comando)
-run_step "Submódulo .ai" initialize_submodule
+# 1. Submódulos (comando)
+run_step "Submódulos" initialize_submodules
 
-# 2. Bootstrap (script que vem de dentro do submódulo)
-run_step "Repository Bootstrap" "$BOOTSTRAP"
+# 2. Bootstrap em modo seguro para a tarefa automática do VS Code:
+# não publica ponteiros do repositório raiz nem guarda/descarta alterações locais.
+run_step "Repository Bootstrap" "$BOOTSTRAP" --no-root --ask
 
 log ""
 log "============================================================"
