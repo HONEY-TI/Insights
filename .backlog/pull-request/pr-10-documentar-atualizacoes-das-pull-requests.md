@@ -11,7 +11,7 @@ status: open
 
 ## 📋 Descrição
 
-Documenta as PRs existentes #13–#21 e consolida os ajustes do workspace e da inicialização do VS Code, com commits atômicos por arquivo.
+Implementação da **Documentar atualizações das pull requests** via feature branch `feature/documentar-atualizacoes-das-pull-requests`, com commits atômicos e semânticos por arquivo.
 
 Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-pull-requests.md`
 
@@ -23,70 +23,45 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 | --- | ---: |
 | 🌿 Branch de origem | `feature/documentar-atualizacoes-das-pull-requests` |
 | 🎯 Branch de destino | `main` |
-| 📝 Total de commits de conteúdo | 31 |
-| 📁 Arquivos alterados | 25 |
-| ➕ Linhas adicionadas | 1608 |
-| ➖ Linhas removidas | 45 |
+| 📝 Total de commits de conteúdo | 40 |
+| 📁 Arquivos alterados | 26 |
+| ➕ Linhas adicionadas | 1556 |
+| ➖ Linhas removidas | 43 |
 
 ---
 
 ## 📦 Repositórios/branches atualizados
 
-- **[HONEY-TI/Insights](https://github.com/HONEY-TI/Insights)** — branch [`feature/documentar-atualizacoes-das-pull-requests`](https://github.com/HONEY-TI/Insights/tree/feature/documentar-atualizacoes-das-pull-requests)
-  - Commits de conteúdo: 31
-  - Arquivos alterados: 25 — inclui os quatro gitlinks dos submodules.
-  - Commit publicado anterior a esta sincronização: [8b7d235ef76d4eb05ae5718853e51aae14c8d11e](https://github.com/HONEY-TI/Insights/commit/8b7d235ef76d4eb05ae5718853e51aae14c8d11e). O commit que contém esta versão final está incluído nas métricas e na aba Commits da PR, mas não é listado aqui para evitar autorreferência.
 - **[HONEY-TI/app-ai-assistants](https://github.com/HONEY-TI/app-ai-assistants)** — branch [`main`](https://github.com/HONEY-TI/app-ai-assistants/tree/main)
-  - Commits de conteúdo nesta execução: 0; gitlink atualizado para o último commit remoto.
-  - Commit usado como ponteiro: [3f079f3ae605e90a85bb1adea805e0c5fff72e59](https://github.com/HONEY-TI/app-ai-assistants/commit/3f079f3ae605e90a85bb1adea805e0c5fff72e59). PR externa associada não encontrada.
+  - Commits de conteúdo nesta execução: 0
+  - Arquivos alterados: 1 — gitlink do repositório pai.
+  - Commit referenciado: [3f079f3ae605e90a85bb1adea805e0c5fff72e59](https://github.com/HONEY-TI/app-ai-assistants/commit/3f079f3ae605e90a85bb1adea805e0c5fff72e59). PR externa associada não encontrada.
 - **[HONEY-TI/jail-container](https://github.com/HONEY-TI/jail-container)** — branch [`main`](https://github.com/HONEY-TI/jail-container/tree/main)
-  - Commits de conteúdo nesta execução: 0; gitlink atualizado para o último commit remoto.
-  - Commit usado como ponteiro: [6c9a2ce8195ea238b6413939b2db7d82088fdad8](https://github.com/HONEY-TI/jail-container/commit/6c9a2ce8195ea238b6413939b2db7d82088fdad8); PR externa mesclada [#7](https://github.com/HONEY-TI/jail-container/pull/7).
+  - Commits de conteúdo nesta execução: 0
+  - Arquivos alterados: 1 — gitlink do repositório pai.
+  - Commit referenciado: [6c9a2ce8195ea238b6413939b2db7d82088fdad8](https://github.com/HONEY-TI/jail-container/commit/6c9a2ce8195ea238b6413939b2db7d82088fdad8); associado à PR mesclada [HONEY-TI/jail-container#7](https://github.com/HONEY-TI/jail-container/pull/7).
 - **[HONEY-TI/prj-estacio-despesas-pessoais](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais)** — branch [`main`](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/tree/main)
-  - Commits de conteúdo nesta execução: 0; gitlink atualizado para o último commit remoto.
-  - Commit usado como ponteiro: [7702cfc81479fac656bd2d724c59f1d818996dd0](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/commit/7702cfc81479fac656bd2d724c59f1d818996dd0). PR externa associada não encontrada.
+  - Commits de conteúdo nesta execução: 0
+  - Arquivos alterados: 1 — gitlink do repositório pai.
+  - Commit referenciado: [7702cfc81479fac656bd2d724c59f1d818996dd0](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/commit/7702cfc81479fac656bd2d724c59f1d818996dd0). PR externa associada não encontrada.
 - **[HONEY-TI/prj-infnet-pix-charge](https://github.com/HONEY-TI/prj-infnet-pix-charge)** — branch [`main`](https://github.com/HONEY-TI/prj-infnet-pix-charge/tree/main)
-  - Commits de conteúdo nesta execução: 0; gitlink atualizado para o último commit remoto.
-  - Commit usado como ponteiro: [94cf288735c72e92e66efbf3d41313940a9438d4](https://github.com/HONEY-TI/prj-infnet-pix-charge/commit/94cf288735c72e92e66efbf3d41313940a9438d4). PR externa associada não encontrada.
+  - Commits de conteúdo nesta execução: 0
+  - Arquivos alterados: 1 — gitlink do repositório pai.
+  - Commit referenciado: [94cf288735c72e92e66efbf3d41313940a9438d4](https://github.com/HONEY-TI/prj-infnet-pix-charge/commit/94cf288735c72e92e66efbf3d41313940a9438d4). PR externa associada não encontrada.
+- **[HONEY-TI/Insights](https://github.com/HONEY-TI/Insights)** — branch [`feature/documentar-atualizacoes-das-pull-requests`](https://github.com/HONEY-TI/Insights/tree/feature/documentar-atualizacoes-das-pull-requests)
+  - Commits de conteúdo: 40
+  - Arquivos alterados: 26 — inclui os quatro gitlinks dos submodules.
+  - Commit publicado anterior a esta versão: [230c71d2a84eb78d2250ca91119279a93153f0b8](https://github.com/HONEY-TI/Insights/commit/230c71d2a84eb78d2250ca91119279a93153f0b8). O commit que registra esta versão está incluído nas métricas e na PR, mas é omitido desta lista para evitar autorreferência.
 
 ---
 
 ## Checklist
 
-- [x] Commits atômicos e semânticos por arquivo
+- [x] Commits separados por contexto
 - [x] Referência da PR incluída nos commits de conteúdo
-- [x] Documentação das PRs e da feature registrada
-- [x] Ponteiros do repositório pai usam os últimos SHAs remotos verificados
-
----
-
-## Causa raiz
-
-Os três ponteiros de submodule apontam para commits publicados, mas a consulta às PRs associadas não encontrou PRs externas correspondentes. Sem essas referências, não é seguro incluir os ponteiros no changeset do repositório pai.
-
-## Alterações
-
-- Documentados os SHAs e URLs externos dos commits dos três submodules.
-- Registrados os resultados das consultas de PRs associadas.
-- Mantidos fora desta PR os quatro ponteiros locais de submodule; nenhuma referência foi descartada.
-
-## Critérios de aceite (evidência)
-
-- [x] Os três SHAs têm páginas de commit externas verificáveis.
-- [x] A consulta de PRs associadas não retornou PR correspondente a nenhum dos três SHAs.
-- [x] Os quatro ponteiros permanecem fora da PR #22.
-- [ ] PRs externas verificáveis para os três commits foram identificadas.
-
-## Validação (resultado real)
-
-- Os três endpoints de commit retornaram o SHA solicitado e a URL externa correspondente.
-- As consultas `commits/{sha}/pulls` retornaram listas vazias para os três commits.
-- As PRs existentes listadas para `app-ai-assistants` e `prj-estacio-despesas-pessoais` têm `headRefOid` diferente dos SHAs apontados; `prj-infnet-pix-charge` não retornou PRs.
-
-## Pendências
-
-- Obter ou identificar PRs externas associadas aos três commits antes de atualizar os ponteiros no repositório pai.
-- Sincronizar o item da PR #22 no GitHub Project quando houver CLI e escopo de token disponíveis.
+- [x] Alterações revisadas e enviadas para a branch
+- [ ] Revisão funcional
+- [ ] Validação em ambiente Linux/Windows
 
 ---
 
@@ -94,19 +69,20 @@ Os três ponteiros de submodule apontam para commits publicados, mas a consulta 
 
 | Tipo | Total |
 | --- | ---: |
-| docs | 18 |
+| docs | 19 |
 | feat | 4 |
-| fix | 5 |
+| fix | 13 |
 | chore | 4 |
 
 ## 📊 Commits por escopo
 
 | Escopo | Total |
 | --- | ---: |
-| .backlog | 17 |
-| .devcontainer | 5 |
-| .devcontainer/setup | 2 |
-| .vscode | 1 |
+| .backlog | 18 |
+| .devcontainer | 9 |
+| .devcontainer/setup | 3 |
+| .github/hooks | 2 |
+| .vscode | 2 |
 | playbooks | 1 |
 | root | 1 |
 | submodules | 4 |
@@ -115,6 +91,15 @@ Os três ponteiros de submodule apontam para commits publicados, mas a consulta 
 
 ## 📝 Commits
 
+- fix(.github/hooks): proteger atualização após merge `.github/hooks/post-merge` - 230c71d
+- fix(.github/hooks): proteger atualização após checkout `.github/hooks/post-checkout` - fcc5448
+- fix(.vscode): sincronizar submodule .ai na inicialização `.vscode/init-tasks.sh` - fe6bbe6
+- fix(.devcontainer/setup): tornar setup Codex padrão `.devcontainer/setup/start.sh` - 525ba28
+- fix(.devcontainer): persistir configuração Git no sistema `.devcontainer/docker-entrypoint.sh` - 67a94bf
+- fix(.devcontainer): adicionar grupo users ao container `.devcontainer/docker-compose.yml` - 0bdf100
+- fix(.devcontainer): corrigir caminho do SSH config montado `.devcontainer/devcontainer.json` - 4636335
+- fix(.devcontainer): ajustar dependências e diretórios do usuário `.devcontainer/Dockerfile` - 2baff3e
+- docs(.backlog): fechar documentação da PR #22 `.backlog/pull-request/pr-10-documentar-atualizacoes-das-pull-requests.md` - e239b7a
 - docs(.backlog): registrar ponteiros e referências da PR #22 `.backlog/pull-request/pr-10-documentar-atualizacoes-das-pull-requests.md` - 8b7d235
 - docs(.backlog): registrar atualização dos ponteiros de submodules `.backlog/features/feature-10-documentar-atualizacoes-das-pull-requests.md` - 3d6d88c
 - chore(submodules): apontar pix-charge ao último commit `projects/prj-pix-charge` - dcdaf1a
@@ -152,22 +137,22 @@ Os três ponteiros de submodule apontam para commits publicados, mas a consulta 
 
 Submodule atualizado: `projects/app-ai-assistants` (`0e61131459fccd11985f12a2ce852786b59a9d86..3f079f3ae605e90a85bb1adea805e0c5fff72e59`)
 
-- Nenhum commit de conteúdo foi criado nesta PR; o gitlink usa o commit remoto [3f079f3](https://github.com/HONEY-TI/app-ai-assistants/commit/3f079f3ae605e90a85bb1adea805e0c5fff72e59). PR externa associada não encontrada; ponteiro atualizado conforme autorização explícita do usuário.
+- Nenhum commit de conteúdo foi criado nesta PR; o ponteiro do repositório pai registra o commit remoto [3f079f3](https://github.com/HONEY-TI/app-ai-assistants/commit/3f079f3ae605e90a85bb1adea805e0c5fff72e59). PR externa associada não encontrada.
 
 ### [HONEY-TI/jail-container](https://github.com/HONEY-TI/jail-container) — branch [`main`](https://github.com/HONEY-TI/jail-container/tree/main)
 
 Submodule atualizado: `projects/jail-container` (`ce05d504c094d5ab7eda4a5513ce165971d27d8f..6c9a2ce8195ea238b6413939b2db7d82088fdad8`)
 
-- Nenhum commit de conteúdo foi criado nesta PR; o gitlink usa o commit remoto [6c9a2ce](https://github.com/HONEY-TI/jail-container/commit/6c9a2ce8195ea238b6413939b2db7d82088fdad8), associado à PR mesclada [#7](https://github.com/HONEY-TI/jail-container/pull/7).
+- Nenhum commit de conteúdo foi criado nesta PR; o ponteiro do repositório pai registra o commit remoto [6c9a2ce](https://github.com/HONEY-TI/jail-container/commit/6c9a2ce8195ea238b6413939b2db7d82088fdad8), associado à PR mesclada [HONEY-TI/jail-container#7](https://github.com/HONEY-TI/jail-container/pull/7).
 
 ### [HONEY-TI/prj-estacio-despesas-pessoais](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais) — branch [`main`](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/tree/main)
 
 Submodule atualizado: `projects/prj-estacio-despesas-pessoais` (`e6b9033a2c1221a583d3637ce8006c2e6820e286..7702cfc81479fac656bd2d724c59f1d818996dd0`)
 
-- Nenhum commit de conteúdo foi criado nesta PR; o gitlink usa o commit remoto [7702cfc](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/commit/7702cfc81479fac656bd2d724c59f1d818996dd0). PR externa associada não encontrada; ponteiro atualizado conforme autorização explícita do usuário.
+- Nenhum commit de conteúdo foi criado nesta PR; o ponteiro do repositório pai registra o commit remoto [7702cfc](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/commit/7702cfc81479fac656bd2d724c59f1d818996dd0). PR externa associada não encontrada.
 
 ### [HONEY-TI/prj-infnet-pix-charge](https://github.com/HONEY-TI/prj-infnet-pix-charge) — branch [`main`](https://github.com/HONEY-TI/prj-infnet-pix-charge/tree/main)
 
 Submodule atualizado: `projects/prj-pix-charge` (`829175e268ea0059cc57878e0fbe1bd97abb6302..94cf288735c72e92e66efbf3d41313940a9438d4`)
 
-- Nenhum commit de conteúdo foi criado nesta PR; o gitlink usa o commit remoto [94cf288](https://github.com/HONEY-TI/prj-infnet-pix-charge/commit/94cf288735c72e92e66efbf3d41313940a9438d4). PR externa associada não encontrada; ponteiro atualizado conforme autorização explícita do usuário.
+- Nenhum commit de conteúdo foi criado nesta PR; o ponteiro do repositório pai registra o commit remoto [94cf288](https://github.com/HONEY-TI/prj-infnet-pix-charge/commit/94cf288735c72e92e66efbf3d41313940a9438d4). PR externa associada não encontrada.
