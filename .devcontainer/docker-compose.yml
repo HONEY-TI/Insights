@@ -10,6 +10,7 @@ services:
         USERNAME: node
         WORKSPACE: /workspace
         ENABLE_SWITCH_USER: "true"
+    init: true
     tty: true
     stdin_open: true
     command: sleep infinity
@@ -21,33 +22,25 @@ services:
       - .env
     volumes:
       - ../:/workspace:cached
+      - shell_history-shared:/home/node/shell_history:rw
       - vscode-extensions-shared:/home/node/.vscode-server/extensions:cached
     cap_add:
       - NET_ADMIN
-      - NET_RAW
-      - SYS_ADMIN
     security_opt:
       - apparmor=unconfined
       - seccomp=unconfined
     networks:
       - dev-network
-    deploy:
-      resources:
-        limits:
-          memory: 4G
-          cpus: "2"
-        reservations:
-          memory: 1G
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "1"
 
 volumes:
   vscode-extensions-shared:
     external: true
-
+  vscode-volume:
+    external: true
+  shell_history-shared:    
+    name: shell_history-shared
+    external: true
+    
 networks:
   dev-network:
     external: true
