@@ -21,7 +21,7 @@
     "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
     "source=${localWorkspaceFolder}/.cache/.xauth-devc,target=/tmp/.xauth-devc,type=bind",
     "type=volume,target=/home/node/.vscode-server",
-    "source=${localEnv:HOME}/.ssh/config-container,target=/home/node/.ssh/config,type=bind,readonly",
+    "source=${localEnv:HOME}/.ssh/config-container/config,target=/home/node/.ssh/config,type=bind,readonly",
     "source=${localEnv:HOME}/.ssh/id_ed25519_github,target=/home/node/.ssh/id_ed25519_github,type=bind,readonly",
     "source=vscode-volume,target=/.vscode-volume,type=volume,external=true"
   ]
