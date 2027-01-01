@@ -9,4 +9,4 @@ set -e
 PROJECT_ROOT="$(git rev-parse --show-toplevel)"
 
 # Execute the shared bootstrap.
-exec bash "$PROJECT_ROOT/.tools/bootstrap.sh"
+exec bash "$PROJECT_ROOT/.ai/tools/bootstrap.sh" --no-root --ask

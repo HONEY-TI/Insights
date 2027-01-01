@@ -11,6 +11,7 @@ PREREQS=()
 #setup-codex     
 DEFAULT_TASKS=(
     setup-codex
+    #setup-codex-deepseek
 )
 
 log() {

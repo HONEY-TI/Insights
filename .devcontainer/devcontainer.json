@@ -6,23 +6,23 @@
   "service": "insights-devcontainer",
   "workspaceFolder": "/workspace",
   "remoteUser": "node",
-  "updateRemoteUserUID": true,
+  "updateRemoteUserUID": false,
   "overrideCommand": false,
-  "postCreateCommand": "bash tool-install.sh",
+  "postCreateCommand": "tool-install.sh",
   "waitFor": "postCreateCommand",
-  "postStartCommand": "bash start.sh",
+  "postStartCommand": "start.sh",
   "shutdownAction": "stopCompose",
   "containerEnv": {
     "DISPLAY": "${localEnv:DISPLAY::0}",
     "XAUTHORITY": "/tmp/.xauth-devc",
-    "VSCODE_IPC_HOOK_CLI": "${localEnv:VSCODE_IPC_HOOK_CLI}",
-    "NG_CLI_ANALYTICS": "false"
+    "VSCODE_IPC_HOOK_CLI": "${localEnv:VSCODE_IPC_HOOK_CLI}"
   },
   "mounts": [
     "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
     "source=${localWorkspaceFolder}/.cache/.xauth-devc,target=/tmp/.xauth-devc,type=bind",
     "type=volume,target=/home/node/.vscode-server",
-    "source=${localEnv:HOME}/.ssh/config-container,target=/home/node/.ssh/config,type=bind,readonly",
-    "source=${localEnv:HOME}/.ssh/id_ed25519_github,target=/home/node/.ssh/id_ed25519_github,type=bind,readonly"
+    "source=${localEnv:HOME}/.ssh/config-container/config,target=/home/node/.ssh/config,type=bind,readonly",
+    "source=${localEnv:HOME}/.ssh/id_ed25519_github,target=/home/node/.ssh/id_ed25519_github,type=bind,readonly",
+    "source=vscode-volume,target=/.vscode-volume,type=volume,external=true"
   ]
 }

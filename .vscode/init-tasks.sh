@@ -9,7 +9,11 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Comandos são declarados como array (um item por argumento)
-INITIALIZATION=(git -C "$ROOT_DIR" submodule update --init .ai)
+INITIALIZATION=(
+    git -C "$ROOT_DIR" submodule update --init .ai
+)
+
+
 BOOTSTRAP="${ROOT_DIR}/.ai/tools/bootstrap.sh"
 
 # Tempo máximo (segundos) aguardando outra inicialização terminar
@@ -168,13 +172,18 @@ add_safe_directory() {
 }
 
 initialize_submodule() {
-    if ! "${INITIALIZATION[@]}"; then
+    if ! {
+        git -C "$ROOT_DIR" fetch origin &&
+        git -C "$ROOT_DIR" submodule update --init --recursive --remote .ai &&
+        git -C "$ROOT_DIR" submodule status --recursive
+    }; then
         log "FALHOU: liberando safe.directory e executando novamente"
 
         add_safe_directory "$ROOT_DIR"
-        add_safe_directory "${ROOT_DIR}/.ai"
 
-        "${INITIALIZATION[@]}"
+        git -C "$ROOT_DIR" fetch origin &&
+        git -C "$ROOT_DIR" submodule update --init --recursive --remote .ai &&
+        git -C "$ROOT_DIR" submodule status --recursive
     fi
 }
 
@@ -196,7 +205,13 @@ run_step "Submódulo .ai" initialize_submodule
 # 2. Bootstrap (script que vem de dentro do submódulo)
 run_step "Repository Bootstrap" "$BOOTSTRAP"
 
+
+# ------------------------------------------------------------
+# Pause antes de encerrar
+# ------------------------------------------------------------
 log ""
+#read -r -p "Pressione ENTER para encerrar..." _
+log "============================================================"
 log "============================================================"
 log " INICIALIZAÇÃO CONCLUÍDA COM SUCESSO"
 log "============================================================"
