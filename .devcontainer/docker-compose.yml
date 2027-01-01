@@ -10,6 +10,8 @@ services:
         USERNAME: node
         WORKSPACE: /workspace
         ENABLE_SWITCH_USER: "true"
+    group_add:
+      - users        
     init: true
     tty: true
     stdin_open: true
