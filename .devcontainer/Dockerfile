@@ -12,7 +12,6 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
     xterm \
-    docker.io \
     gh \
     openssh-client \
     jq \
@@ -26,12 +25,14 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 
+
 # =============================================================================
-# SSH
+# SSH, VS Code e chaves do ADB
 # =============================================================================
-RUN mkdir -p /home/${USERNAME}/.ssh \
-    && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.ssh \
-    && chmod 700 /home/${USERNAME}/.ssh
+RUN mkdir -p /home/${USERNAME}/.ssh /home/${USERNAME}/.vscode-server /home/${USERNAME}/.android \
+    && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.ssh /home/${USERNAME}/.vscode-server /home/${USERNAME}/.android \
+    && chmod 700 /home/${USERNAME}/.ssh /home/${USERNAME}/.vscode-server /home/${USERNAME}/.android
+
 
 RUN mkdir -p /home/${USERNAME}/.vscode-server  \
     && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.vscode-server  \
