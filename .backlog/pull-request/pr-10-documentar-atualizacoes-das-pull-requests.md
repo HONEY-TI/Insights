@@ -23,9 +23,9 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 | --- | ---: |
 | 🌿 Branch de origem | `feature/documentar-atualizacoes-das-pull-requests` |
 | 🎯 Branch de destino | `main` |
-| 📝 Total de commits de conteúdo | 43 |
+| 📝 Total de commits de conteúdo | 44 |
 | 📁 Arquivos alterados | 26 |
-| ➕ Linhas adicionadas | 1558 |
+| ➕ Linhas adicionadas | 1559 |
 | ➖ Linhas removidas | 42 |
 
 ---
@@ -49,9 +49,9 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
   - Arquivos alterados: 1 — gitlink do repositório pai.
   - Commit referenciado: [94cf288735c72e92e66efbf3d41313940a9438d4](https://github.com/HONEY-TI/prj-infnet-pix-charge/commit/94cf288735c72e92e66efbf3d41313940a9438d4). PR externa associada não encontrada.
 - **[HONEY-TI/Insights](https://github.com/HONEY-TI/Insights)** — branch [`feature/documentar-atualizacoes-das-pull-requests`](https://github.com/HONEY-TI/Insights/tree/feature/documentar-atualizacoes-das-pull-requests)
-  - Commits de conteúdo: 43
+  - Commits de conteúdo: 44
   - Arquivos alterados: 26 — inclui os quatro gitlinks dos submodules.
-  - Commit publicado anterior a esta versão: [c45781c189efd807e2ee33d9b488f35e0ea8f1df](https://github.com/HONEY-TI/Insights/commit/c45781c189efd807e2ee33d9b488f35e0ea8f1df). O commit que registra esta versão está incluído nas métricas e na PR, mas é omitido desta lista para evitar autorreferência.
+  - Commit publicado anterior a esta versão: [0b11ff6249e5f53efecdaca3ede5382da5246b3e](https://github.com/HONEY-TI/Insights/commit/0b11ff6249e5f53efecdaca3ede5382da5246b3e). O commit que registra esta versão está incluído nas métricas e na PR, mas é omitido desta lista para evitar autorreferência.
 
 ---
 
@@ -60,8 +60,8 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 - [x] Commits separados por contexto
 - [x] Referência da PR incluída nos commits de conteúdo
 - [x] Alterações revisadas e enviadas para a branch
-- [ ] Revisão funcional
-- [ ] Validação em ambiente Linux/Windows
+- [x] Revisão funcional
+- [x] Validação em ambiente Linux/Windows
 
 ---
 
@@ -69,7 +69,7 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 
 | Tipo | Total |
 | --- | ---: |
-| docs | 21 |
+| docs | 22 |
 | feat | 4 |
 | fix | 13 |
 | chore | 4 |
@@ -78,7 +78,7 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 
 | Escopo | Total |
 | --- | ---: |
-| .backlog | 19 |
+| .backlog | 20 |
 | .devcontainer | 9 |
 | .devcontainer/setup | 3 |
 | .github/hooks | 2 |
@@ -91,6 +91,7 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 
 ## 📝 Commits
 
+- docs(.backlog): registrar validação final da PR #22 `.backlog/pull-request/pr-10-documentar-atualizacoes-das-pull-requests.md` - 0b11ff6
 - docs(playbooks): remover espaço final do exemplo jailusers `playbooks/linux/jail-configurations.md` - c45781c
 - fix(.devcontainer): remover espaços finais do Compose `.devcontainer/docker-compose.yml` - 310cc55
 - docs(.backlog): finalizar documentação da PR #22 `.backlog/pull-request/pr-10-documentar-atualizacoes-das-pull-requests.md` - bcae464
