@@ -415,14 +415,13 @@ TODO*
 # Logs
 *.log
 **/logs/
-**/.backlog/pull-request/
 
 # Streamlit
 .streamlit/secrets.toml
 **/.codex/
 **/AGENTS.md
 .codex/
-**/pull-request/**
+
 
 !**/lib/
 !**/.gitkeep
@@ -430,3 +429,8 @@ TODO*
 **/.xauth-devc
 **/core.*
 core.*
+**/.github/copilot
+**/.github/skills
+**/copilot-instructions.md
+**/AGENTS.md
+**/.init-sequence*
