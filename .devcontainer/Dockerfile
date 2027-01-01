@@ -12,6 +12,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
     xterm \
+    docker.io \
     gh \
     openssh-client \
     jq \
@@ -24,7 +25,7 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-RUN git lfs install --system
+
 # =============================================================================
 # SSH
 # =============================================================================
@@ -34,7 +35,7 @@ RUN mkdir -p /home/${USERNAME}/.ssh \
 
 RUN mkdir -p /home/${USERNAME}/.vscode-server  \
     && chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.vscode-server  \
-    && chmod 700 /home/${USERNAME}/.vscode-server 
+    && chmod 700 /home/${USERNAME}/.vscode-server
 
 # =============================================================================
 # STEP 4 Scripts de configuração
@@ -53,7 +54,8 @@ ENV PATH="/usr/local/bin/setup:${PATH}"
 #  STEP 5 - Permissões
 # =============================================================================
 RUN echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
-RUN echo "${USERNAME} ALL=(root) NOPASSWD: /usr/local/bin/tools/tool-install.sh,  /usr/local/bin/setup/start.sh, /usr/local/bin/setup/setup-shell.sh" \
+RUN echo "${USERNAME} ALL=(root) NOPASSWD: /usr/local/bin/tools/tool-install.sh,  /usr/local/bin/setup/start.sh \
+    /usr/local/bin/setup/setup-shell.sh" \
     > /etc/sudoers.d/${USERNAME}-dev \
     && chmod 0440 /etc/sudoers.d/${USERNAME}-dev
 
