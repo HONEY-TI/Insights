@@ -40,12 +40,21 @@ Manter documentação local e remota coerente para as PRs abrangidas e tornar ex
 
 ## Critérios de aceite
 
-- [ ] Os documentos locais das PRs #13–#21 mantêm metadados e referências correspondentes às PRs remotas.
-- [ ] A documentação da PR #22 e seu corpo remoto apresentam título, commits e estatísticas coerentes, sem frontmatter no corpo remoto.
-- [ ] A tarefa de inicialização do VS Code inicializa submodules recursivamente e chama o bootstrap com `--no-root --ask`.
+- [x] Os documentos locais das PRs #13–#21 mantêm metadados e referências correspondentes; os corpos locais correspondem aos remotos após normalizar linhas em branco nas extremidades.
+- [x] A documentação da PR #22 e seu corpo remoto apresentam título, commits e estatísticas coerentes, sem frontmatter no corpo remoto.
+- [x] A tarefa de inicialização do VS Code inicializa submodules recursivamente e chama o bootstrap com `--no-root --ask`.
 - [ ] Se o bootstrap estiver ausente/não executável ou uma etapa obrigatória falhar, a inicialização registra o erro e termina sem anunciar sucesso.
-- [ ] Os ponteiros de submodule permanecem fora da PR enquanto suas referências externas não forem verificadas.
+- [x] Os SHAs apontados pelos três submodules estão publicados em `origin/main`, têm URLs externas de commit verificáveis e foram consultados na API de PRs.
+- [x] Os ponteiros de submodule permanecem fora da PR enquanto não houver PRs externas verificáveis para os commits apontados.
+- [ ] O item da PR #22 está sincronizado no GitHub Project; o documento usa `pr: 22` e não mantém um Draft paralelo.
+
+## Referências externas verificadas
+
+- `projects/app-ai-assistants`: [`3f079f3ae605e90a85bb1adea805e0c5fff72e59`](https://github.com/HONEY-TI/app-ai-assistants/commit/3f079f3ae605e90a85bb1adea805e0c5fff72e59), alcançável por `origin/main`. A consulta de PRs associadas ao commit não retornou resultados. A PR #1 existente aponta para outro head (`37b3e2fce85450c1daa56b24538f1f6800b46df6`).
+- `projects/prj-estacio-despesas-pessoais`: [`7702cfc81479fac656bd2d724c59f1d818996dd0`](https://github.com/HONEY-TI/prj-estacio-despesas-pessoais/commit/7702cfc81479fac656bd2d724c59f1d818996dd0), alcançável por `origin/main`. A consulta de PRs associadas ao commit não retornou resultados. A PR #22 aberta aponta para outro head (`1c88b963c90a6937a853f404b95629881799622e`).
+- `projects/prj-pix-charge`: [`94cf288735c72e92e66efbf3d41313940a9438d4`](https://github.com/HONEY-TI/prj-infnet-pix-charge/commit/94cf288735c72e92e66efbf3d41313940a9438d4), alcançável por `origin/main`. A consulta de PRs associadas ao commit e a listagem de PRs não retornaram resultados.
 
 ## Questões em aberto
 
-- Identificar referências externas verificáveis para os commits atualmente apontados por `projects/app-ai-assistants`, `projects/prj-estacio-despesas-pessoais` e `projects/prj-pix-charge`; esses ponteiros foram preservados fora da PR #22.
+- Não foi encontrada PR externa associada a nenhum dos três SHAs. Para incluir os ponteiros no repositório pai, é necessário que cada submodule tenha uma PR externa verificável e mesclada, conforme `auto-pr-commit`.
+- O item do GitHub Project não foi sincronizado: o `gh` instalado não tem o comando `project` e o `GITHUB_TOKEN` não tem escopo `read:project`.
