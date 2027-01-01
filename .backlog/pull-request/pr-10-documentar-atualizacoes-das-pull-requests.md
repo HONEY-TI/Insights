@@ -23,9 +23,9 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 | --- | ---: |
 | 🌿 Branch de origem | `feature/documentar-atualizacoes-das-pull-requests` |
 | 🎯 Branch de destino | `main` |
-| 📝 Total de commits de conteúdo | 29 |
+| 📝 Total de commits de conteúdo | 31 |
 | 📁 Arquivos alterados | 25 |
-| ➕ Linhas adicionadas | 1532 |
+| ➕ Linhas adicionadas | 1608 |
 | ➖ Linhas removidas | 45 |
 
 ---
@@ -33,9 +33,9 @@ Feature relacionada: `.backlog/features/feature-10-documentar-atualizacoes-das-p
 ## 📦 Repositórios/branches atualizados
 
 - **[HONEY-TI/Insights](https://github.com/HONEY-TI/Insights)** — branch [`feature/documentar-atualizacoes-das-pull-requests`](https://github.com/HONEY-TI/Insights/tree/feature/documentar-atualizacoes-das-pull-requests)
-  - Commits de conteúdo: 29
+  - Commits de conteúdo: 31
   - Arquivos alterados: 25 — inclui os quatro gitlinks dos submodules.
-  - Commit publicado: [3d6d88ce474a07b66a682ffa1c3514cec2564107](https://github.com/HONEY-TI/Insights/commit/3d6d88ce474a07b66a682ffa1c3514cec2564107)
+  - Commit publicado anterior a esta sincronização: [8b7d235ef76d4eb05ae5718853e51aae14c8d11e](https://github.com/HONEY-TI/Insights/commit/8b7d235ef76d4eb05ae5718853e51aae14c8d11e). O commit que contém esta versão final está incluído nas métricas e na aba Commits da PR, mas não é listado aqui para evitar autorreferência.
 - **[HONEY-TI/app-ai-assistants](https://github.com/HONEY-TI/app-ai-assistants)** — branch [`main`](https://github.com/HONEY-TI/app-ai-assistants/tree/main)
   - Commits de conteúdo nesta execução: 0; gitlink atualizado para o último commit remoto.
   - Commit usado como ponteiro: [3f079f3ae605e90a85bb1adea805e0c5fff72e59](https://github.com/HONEY-TI/app-ai-assistants/commit/3f079f3ae605e90a85bb1adea805e0c5fff72e59). PR externa associada não encontrada.
@@ -94,7 +94,7 @@ Os três ponteiros de submodule apontam para commits publicados, mas a consulta 
 
 | Tipo | Total |
 | --- | ---: |
-| docs | 16 |
+| docs | 18 |
 | feat | 4 |
 | fix | 5 |
 | chore | 4 |
@@ -103,7 +103,7 @@ Os três ponteiros de submodule apontam para commits publicados, mas a consulta 
 
 | Escopo | Total |
 | --- | ---: |
-| .backlog | 15 |
+| .backlog | 17 |
 | .devcontainer | 5 |
 | .devcontainer/setup | 2 |
 | .vscode | 1 |
@@ -115,6 +115,7 @@ Os três ponteiros de submodule apontam para commits publicados, mas a consulta 
 
 ## 📝 Commits
 
+- docs(.backlog): registrar ponteiros e referências da PR #22 `.backlog/pull-request/pr-10-documentar-atualizacoes-das-pull-requests.md` - 8b7d235
 - docs(.backlog): registrar atualização dos ponteiros de submodules `.backlog/features/feature-10-documentar-atualizacoes-das-pull-requests.md` - 3d6d88c
 - chore(submodules): apontar pix-charge ao último commit `projects/prj-pix-charge` - dcdaf1a
 - chore(submodules): apontar despesas-pessoais ao último commit `projects/prj-estacio-despesas-pessoais` - 074917b
