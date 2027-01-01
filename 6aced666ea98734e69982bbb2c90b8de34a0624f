@@ -1,0 +1,3 @@
+Refs: #15 (PR(#15)-Padronizar Ambiente Docker e Corrigir Histórico do Shell)
+Base: main <- Head: feature/padronizar-ambiente-docker-e-corrigir-historico-do-shell
+Status: MERGED
