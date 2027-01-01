@@ -190,7 +190,7 @@ sudo cp -a $(which pandoc) /home/jail/$(which pandoc)
 ## 👤👤 Criar Grupo jailusers
 
 ```bash
-USER="admin" 
+USER="admin"
 GROUP="jailusers"
 ```
 
