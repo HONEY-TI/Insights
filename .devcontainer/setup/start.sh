@@ -10,7 +10,8 @@ PREREQS=()
 # Tarefas padrão (sem duplicar o que está em PREREQS)
 #setup-codex     
 DEFAULT_TASKS=(
-    setup-codex-deepseek
+    setup-codex
+    #setup-codex-deepseek
 )
 
 log() {
